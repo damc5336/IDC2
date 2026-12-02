@@ -1,0 +1,266 @@
+<!doctype html>
+<!--
+  data-placeholders="show"  shows labeled boxes for assets that are not uploaded yet.
+  data-placeholders="hide"  hides any missing image/video slot and any "pending" note.
+  Set to "hide" (or remove all pending items) before submitting.
+-->
+<html lang="en" data-placeholders="show">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Monitor | David McConnell</title>
+  <meta name="description" content="Monitor Monitor, an Arduino-powered screen-distance reminder. Independent Design Challenge 2, University of Colorado Boulder.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Monitor Monitor</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#idc1">IDC1</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#files">Files</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. Introduction -->
+  <section class="hero wrap" aria-labelledby="title">
+    <p class="eyebrow">Independent Design Challenge 2</p>
+    <h1 id="title">Monitor Monitor</h1>
+    <p class="lede">An Arduino-powered screen-distance reminder.</p>
+    <dl class="meta">
+      <div><dt>Designer</dt><dd>David McConnell</dd></div>
+      <div><dt>Course</dt><dd>Physical Computing, IDC2</dd></div>
+      <div><dt>School</dt><dd>University of Colorado Boulder</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
+
+    <figure class="media hero-media" data-slot="Final product hero photo">
+      <img src="assets/images/final/final-hero.jpg" alt="Monitor Monitor enclosure on a desk beside a computer monitor" width="1800" height="1200">
+    </figure>
+
+    <div class="prose intro">
+      <p>Monitor Monitor sits on my desk next to my screen and warns me when I have been sitting too close for too long. I spend a lot of time gaming and working at my computer, and it is easy to lean closer to the screen without noticing. An ultrasonic sensor measures my distance, and the warning gets stronger the longer I stay close. I wanted to make something I could realistically use myself.</p>
+    </div>
+  </section>
+
+  <!-- 2. IDC1 feedback and inspiration -->
+  <section id="idc1" class="section wrap" aria-labelledby="idc1-h">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2 id="idc1-h">From IDC1 to IDC2</h2>
+    </div>
+
+    <div class="split">
+      <div class="prose">
+        <p>My first project was a kitchen nightlight with a light sensor, a mode button, and three modes. It worked, but the LED was too dim to be useful. For IDC2 I chose a new concept with a clearer interaction: the device responds to my position, and I respond by moving back.</p>
+      </div>
+      <div>
+        <h3 class="label">IDC1 feedback and what I changed</h3>
+        <ul class="feedback">
+          <li><span>Make the wiring more secure</span><span>Prototype shield, with permanent soldered connections <em class="status">in progress</em></span></li>
+          <li><span>Conceal the battery</span><span>USB power, no battery</span></li>
+          <li><span>Fit the enclosure to the parts</span><span>Enclosure modeled from measurements of the assembled electronics</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="compare">
+      <figure class="media ratio-4x3" data-slot="IDC1 nightlight photo">
+        <img src="assets/images/idc1/idc1-nightlight.jpg" alt="IDC1 kitchen nightlight in its 3D-printed enclosure" loading="lazy">
+        <figcaption><strong>IDC1.</strong> Kitchen nightlight.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="IDC2 comparison photo (same angle as IDC1)">
+        <img src="assets/images/idc1/idc2-comparison.jpg" alt="Monitor Monitor photographed at the same angle as the IDC1 nightlight" loading="lazy">
+        <figcaption><strong>IDC2.</strong> Monitor Monitor.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Design and development process -->
+  <section id="process" class="section wrap" aria-labelledby="process-h">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2 id="process-h">Design and development</h2>
+    </div>
+
+    <div class="prose">
+      <p>I tested the ultrasonic sensor, RGB LED, and buzzer one at a time before combining them into one program, which made problems easier to find. I then moved the circuit onto an Arduino prototype shield, and it kept working after the transfer. My first warning delays felt slow, so I shortened them to four seconds per stage.</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="media ratio-4x3" data-slot="Progress photo: circuit-prototype.jpg">
+        <img src="assets/images/process/circuit-prototype.jpg" alt="Arduino prototype shield with a mini breadboard, RGB LED, buzzer, resistors, and jumper wires" loading="lazy">
+        <figcaption>RGB LED and buzzer circuit on the Arduino prototype shield.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="Progress photo: integrated-prototype.jpg">
+        <img src="assets/images/process/integrated-prototype.jpg" alt="Ultrasonic sensor positioned in front of the Arduino and wired into the circuit" loading="lazy">
+        <figcaption>Ultrasonic sensor connected to the warning circuit.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="Progress photo: component-layout.jpg">
+        <img src="assets/images/process/component-layout.jpg" alt="Overhead view of the Arduino, breadboard, wiring, and ultrasonic sensor" loading="lazy">
+        <figcaption>Component layout, used to plan the enclosure.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="Progress photo: enclosure-printing.jpg">
+        <img src="assets/images/process/enclosure-printing.jpg" alt="Prusa MK4S 3D printer printing an enclosure part" loading="lazy">
+        <figcaption>Printing the enclosure on a Prusa MK4S.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="subhead">Enclosure</h3>
+    <div class="prose">
+      <p>I designed the enclosure around measurements of the assembled electronics, using AI-assisted CAD generation from my measurements, layout, and revision notes. The first version was a plain box, so the second added rounded corners, beveled and tapered edges, and recessed branding. The jumper wires sat higher than the LED, which a flat lid would have hidden, so I added a cone-shaped insert that brings the opening down to the LED. Internal ridges hold the Arduino and sensor in place.</p>
+    </div>
+
+    <div class="cad">
+      <figure class="render">
+        <img src="assets/images/cad/enclosure-v1-render.png" alt="CAD render of the first enclosure version, a plain rectangular box with two sensor openings" loading="lazy" width="1000" height="1000">
+        <figcaption><strong>V1.</strong> Plain rectangular housing.</figcaption>
+      </figure>
+      <figure class="render">
+        <img src="assets/images/cad/enclosure-v2-render.png" alt="CAD render of the second enclosure version with rounded corners, tapered edges, recessed Monitor Monitor text, and an LED opening in the lid" loading="lazy" width="1000" height="1000">
+        <figcaption><strong>V2.</strong> Rounded corners, tapered edges, and recessed branding.</figcaption>
+      </figure>
+      <figure class="render">
+        <img src="assets/images/cad/led-insert-render.png" alt="CAD render of the cone-shaped LED insert" loading="lazy" width="600" height="600">
+        <figcaption><strong>LED insert.</strong> Brings the viewing opening about 13 mm down toward the LED.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Renders made from the STL files. Not photographs of the printed parts.</p>
+
+    <figure class="media ratio-4x3 solo" data-slot="Soldered circuit photo">
+      <img src="assets/images/process/soldered-circuit.jpg" alt="Soldered connections on the Arduino prototype shield" loading="lazy">
+      <figcaption>Soldered connections replacing the breadboard.</figcaption>
+    </figure>
+    <p class="pending">Pending: soldering is not finished. Update this caption and the IDC1 feedback list once it is.</p>
+  </section>
+
+  <!-- 4. Final product and functionality -->
+  <section id="result" class="section wrap" aria-labelledby="result-h">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2 id="result-h">Final product</h2>
+    </div>
+
+    <div class="final-grid">
+      <figure class="media ratio-4x3 wide" data-slot="Final product photo: front">
+        <img src="assets/images/final/final-front.jpg" alt="Front of Monitor Monitor showing the two ultrasonic sensor openings and recessed branding" loading="lazy">
+        <figcaption>Sensor openings face the user.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="Final product photo: top / LED">
+        <img src="assets/images/final/final-top.jpg" alt="Top lid of Monitor Monitor with the recessed LED opening and sound holes" loading="lazy">
+        <figcaption>Recessed LED opening and sound holes.</figcaption>
+      </figure>
+      <figure class="media ratio-4x3" data-slot="Final product photo: side / USB">
+        <img src="assets/images/final/final-side.jpg" alt="Left side of Monitor Monitor with the USB cable opening" loading="lazy">
+        <figcaption>USB power on the left side.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="subhead">How it works</h3>
+    <ol class="stages" aria-label="Warning stages">
+      <li class="stage green">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Green</strong>
+        <span>Normal. I am farther than 40 cm, or have not been close for long.</span>
+      </li>
+      <li class="stage yellow">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Yellow</strong>
+        <span>Within 40 cm for 4 seconds.</span>
+      </li>
+      <li class="stage red">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Red + beep</strong>
+        <span>Within 40 cm for 8 seconds. Beeps about once per second.</span>
+      </li>
+    </ol>
+    <p class="stage-reset">Moving back past 43 cm resets it to green. There is no button.</p>
+
+    <div class="prose">
+      <p class="pending">Pending: a short reflection on the finished, assembled device goes here once final assembly and function are confirmed.</p>
+    </div>
+  </section>
+
+  <!-- 5. Demonstration video -->
+  <section id="video" class="section wrap" aria-labelledby="video-h">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2 id="video-h">Demonstration</h2>
+    </div>
+    <figure class="media video" data-slot="Demonstration video: monitor-monitor-demo.mp4">
+      <video controls preload="metadata" playsinline poster="assets/video/demo-poster.jpg">
+        <source src="assets/video/monitor-monitor-demo.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+      <figcaption>Monitor Monitor in use at my desk.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 6. Technical files -->
+  <section id="files" class="section wrap" aria-labelledby="files-h">
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2 id="files-h">Files</h2>
+    </div>
+
+    <div class="files">
+      <div>
+        <h3 class="label">Code</h3>
+        <ul class="downloads">
+          <li><a href="files/code/MonitorMonitor/MonitorMonitor.ino" download>MonitorMonitor.ino</a><span>Arduino sketch</span></li>
+        </ul>
+        <h3 class="label">Enclosure (STL)</h3>
+        <ul class="downloads">
+          <li><a href="files/models/monitor_monitor_v2_base.stl" download>monitor_monitor_v2_base.stl</a><span>Base</span></li>
+          <li><a href="files/models/monitor_monitor_v2_lid.stl" download>monitor_monitor_v2_lid.stl</a><span>Lid</span></li>
+          <li><a href="files/models/monitor_monitor_led_insert.stl" download>monitor_monitor_led_insert.stl</a><span>LED insert</span></li>
+          <li><a href="files/models/monitor_monitor_sensor_fit_test.stl" download>monitor_monitor_sensor_fit_test.stl</a><span>Sensor fit test</span></li>
+          <li><a href="files/models/v1/monitor_monitor_v1_base.stl" download>monitor_monitor_v1_base.stl</a><span>V1 base</span></li>
+          <li><a href="files/models/v1/monitor_monitor_v1_lid.stl" download>monitor_monitor_v1_lid.stl</a><span>V1 lid</span></li>
+        </ul>
+        <!-- CAD source: add when the .scad files are in files/models/
+        <h3 class="label">CAD source</h3>
+        <ul class="downloads">
+          <li><a href="files/models/monitor_monitor_v2.scad" download>monitor_monitor_v2.scad</a><span>OpenSCAD</span></li>
+        </ul>
+        -->
+        <p class="pending">Pending: OpenSCAD source files.</p>
+      </div>
+      <div>
+        <h3 class="label">Hardware</h3>
+        <ul class="parts">
+          <li>Arduino UNO R3 with prototype shield</li>
+          <li>HC-SR04 ultrasonic distance sensor</li>
+          <li>Common-cathode RGB LED, three 330&nbsp;Ω resistors</li>
+          <li>Passive buzzer</li>
+          <li>USB power</li>
+          <li>3D-printed base, lid, and LED insert (Prusa MK4S)</li>
+        </ul>
+        <p class="note">Monitor Monitor is a distance reminder, not a medical device. If the sensor gets no echo, the code resets the warning and shows green.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>David McConnell</span>
+    <span>Independent Design Challenge 2</span>
+    <span>University of Colorado Boulder</span>
+    <span>2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
