@@ -1,48 +1,29 @@
 <!doctype html>
 <!--
-  data-placeholders="show"  shows labeled boxes for assets that are not uploaded yet.
-  data-placeholders="hide"  hides any missing image/video slot and any "pending" note.
-  Set to "hide" (or remove all pending items) before submitting.
+  data-placeholders="hide"  hides any image/video slot whose file is missing
+                            (and the whole video section until the video exists).
+  data-placeholders="show"  shows labeled gray boxes instead, handy for checking.
 -->
-<html lang="en" data-placeholders="show">
+<html lang="en" data-placeholders="hide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monitor Monitor | David McConnell</title>
+  <title>Monitor Monitor</title>
   <meta name="description" content="Monitor Monitor, an Arduino-powered screen-distance reminder. Independent Design Challenge 2, University of Colorado Boulder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">Monitor Monitor</a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#idc1">IDC1</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#result">Result</a></li>
-        <li><a href="#video">Video</a></li>
-        <li><a href="#files">Files</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
 <main id="top">
 
   <!-- 1. Introduction -->
   <section class="hero wrap" aria-labelledby="title">
-    <p class="eyebrow">Independent Design Challenge 2</p>
     <h1 id="title">Monitor Monitor</h1>
     <p class="lede">An Arduino-powered screen-distance reminder.</p>
-    <dl class="meta">
-      <div><dt>Designer</dt><dd>David McConnell</dd></div>
-      <div><dt>Course</dt><dd>Physical Computing, IDC2</dd></div>
-      <div><dt>School</dt><dd>University of Colorado Boulder</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
 
     <figure class="media hero-media" data-slot="Final product hero photo">
       <img src="assets/images/final/final-hero.jpg" alt="Monitor Monitor enclosure on a desk beside a computer monitor" width="1800" height="1200">
@@ -56,7 +37,6 @@
   <!-- 2. IDC1 feedback and inspiration -->
   <section id="idc1" class="section wrap" aria-labelledby="idc1-h">
     <div class="section-head">
-      <span class="num">01</span>
       <h2 id="idc1-h">From IDC1 to IDC2</h2>
     </div>
 
@@ -67,7 +47,7 @@
       <div>
         <h3 class="label">IDC1 feedback and what I changed</h3>
         <ul class="feedback">
-          <li><span>Make the wiring more secure</span><span>Moved the circuit to a prototype shield. Soldering is <em class="status">in progress</em></span></li>
+          <li><span>Make the wiring more secure</span><span>Moved the circuit to a prototype shield. Soldering is still in progress</span></li>
           <li><span>Hide the battery</span><span>It runs on USB power, so there is no battery</span></li>
           <li><span>Make the enclosure fit the parts better</span><span>I designed the enclosure around measurements of the electronics</span></li>
         </ul>
@@ -76,11 +56,11 @@
 
     <div class="compare">
       <figure class="media ratio-3x4" data-slot="IDC1 nightlight photo">
-        <img src="assets/images/idc1/idc1-nightlight.jpg" alt="IDC1 kitchen nightlight, a black 3D-printed box with holes in the lid and a square opening on the side" loading="lazy" width="1500" height="2000">
+        <img src="assets/images/idc1/idc1-nightlight.jpg" alt="IDC1 kitchen nightlight, a black 3D-printed box with holes in the lid and a square opening on the side" width="1500" height="2000">
         <figcaption><strong>IDC1.</strong> Kitchen nightlight.</figcaption>
       </figure>
       <figure class="media ratio-3x4" data-slot="IDC2 comparison photo (same angle as IDC1)">
-        <img src="assets/images/idc1/idc2-comparison.jpg" alt="Monitor Monitor photographed at the same angle as the IDC1 nightlight" loading="lazy">
+        <img src="assets/images/idc1/idc2-comparison.jpg" alt="Monitor Monitor photographed at the same angle as the IDC1 nightlight">
         <figcaption><strong>IDC2.</strong> Monitor Monitor.</figcaption>
       </figure>
     </div>
@@ -89,7 +69,6 @@
   <!-- 3. Design and development process -->
   <section id="process" class="section wrap" aria-labelledby="process-h">
     <div class="section-head">
-      <span class="num">02</span>
       <h2 id="process-h">Design and development</h2>
     </div>
 
@@ -99,19 +78,19 @@
 
     <div class="gallery">
       <figure class="media ratio-3x4" data-slot="Progress photo: circuit-prototype.jpg">
-        <img src="assets/images/process/circuit-prototype.jpg" alt="Arduino prototype shield with a mini breadboard, RGB LED, buzzer, resistors, and jumper wires" loading="lazy" width="768" height="1024">
+        <img src="assets/images/process/circuit-prototype.jpg" alt="Arduino prototype shield with a mini breadboard, RGB LED, buzzer, resistors, and jumper wires" width="768" height="1024">
         <figcaption>The RGB LED and buzzer wired on the prototype shield.</figcaption>
       </figure>
       <figure class="media ratio-3x4" data-slot="Progress photo: integrated-prototype.jpg">
-        <img src="assets/images/process/integrated-prototype.jpg" alt="Ultrasonic sensor in front of the Arduino, wired into the circuit with jumper wires" loading="lazy" width="768" height="1024">
+        <img src="assets/images/process/integrated-prototype.jpg" alt="Ultrasonic sensor in front of the Arduino, wired into the circuit with jumper wires" width="768" height="1024">
         <figcaption>The ultrasonic sensor connected to the rest of the circuit.</figcaption>
       </figure>
       <figure class="media ratio-3x4" data-slot="Progress photo: component-layout.jpg">
-        <img src="assets/images/process/component-layout.jpg" alt="Overhead view of the Arduino, breadboard, wiring, and ultrasonic sensor" loading="lazy" width="360" height="480">
+        <img src="assets/images/process/component-layout.jpg" alt="Overhead view of the Arduino, breadboard, wiring, and ultrasonic sensor" width="360" height="480">
         <figcaption>Overhead view of the layout, which I used to plan the enclosure.</figcaption>
       </figure>
       <figure class="media ratio-3x4" data-slot="Progress photo: enclosure-printing.jpg">
-        <img src="assets/images/process/enclosure-printing.jpg" alt="Prusa MK4S 3D printer at the start of printing an enclosure part" loading="lazy" width="768" height="1024">
+        <img src="assets/images/process/enclosure-printing.jpg" alt="Prusa MK4S 3D printer at the start of printing an enclosure part" width="768" height="1024">
         <figcaption>Printing the enclosure on a Prusa MK4S.</figcaption>
       </figure>
     </div>
@@ -123,50 +102,47 @@
 
     <div class="cad">
       <figure class="render">
-        <img src="assets/images/cad/enclosure-v1-render.png" alt="CAD render of the first enclosure version, a plain rectangular box with two sensor openings" loading="lazy" width="1000" height="1000">
+        <img src="assets/images/cad/enclosure-v1-render.png" alt="CAD render of the first enclosure version, a plain rectangular box with two sensor openings" width="1000" height="1000">
         <figcaption><strong>V1.</strong> A plain rectangular box.</figcaption>
       </figure>
       <figure class="render">
-        <img src="assets/images/cad/enclosure-v2-render.png" alt="CAD render of the second enclosure version with rounded corners, tapered edges, recessed Monitor Monitor text, and an LED opening in the lid" loading="lazy" width="1000" height="1000">
+        <img src="assets/images/cad/enclosure-v2-render.png" alt="CAD render of the second enclosure version with rounded corners, tapered edges, recessed Monitor Monitor text, and an LED opening in the lid" width="1000" height="1000">
         <figcaption><strong>V2.</strong> Rounded corners, tapered edges, and the name on the front.</figcaption>
       </figure>
       <figure class="render">
-        <img src="assets/images/cad/led-insert-render.png" alt="CAD render of the cone-shaped LED insert" loading="lazy" width="600" height="600">
+        <img src="assets/images/cad/led-insert-render.png" alt="CAD render of the cone-shaped LED insert" width="600" height="600">
         <figcaption><strong>LED insert.</strong> Brings the opening about 13 mm closer to the LED.</figcaption>
       </figure>
     </div>
     <p class="note">These are renders of the STL files, not photos of the printed parts.</p>
 
     <figure class="media ratio-4x3 solo" data-slot="Soldered circuit photo">
-      <img src="assets/images/process/soldered-circuit.jpg" alt="Soldered connections on the Arduino prototype shield" loading="lazy">
+      <img src="assets/images/process/soldered-circuit.jpg" alt="Soldered connections on the Arduino prototype shield">
       <figcaption>The soldered connections that replaced the breadboard.</figcaption>
     </figure>
-    <p class="pending">Pending: soldering is not finished. Update this caption and the IDC1 feedback list once it is.</p>
   </section>
 
   <!-- 4. Final product and functionality -->
   <section id="result" class="section wrap" aria-labelledby="result-h">
     <div class="section-head">
-      <span class="num">03</span>
-      <h2 id="result-h">Final product</h2>
+      <h2 id="result-h">How it works</h2>
     </div>
 
     <div class="final-grid">
       <figure class="media ratio-4x3 wide" data-slot="Final product photo: front">
-        <img src="assets/images/final/final-front.jpg" alt="Front of Monitor Monitor showing the two ultrasonic sensor openings and recessed branding" loading="lazy">
+        <img src="assets/images/final/final-front.jpg" alt="Front of Monitor Monitor showing the two ultrasonic sensor openings and recessed branding">
         <figcaption>The sensor openings face toward me.</figcaption>
       </figure>
       <figure class="media ratio-4x3" data-slot="Final product photo: top / LED">
-        <img src="assets/images/final/final-top.jpg" alt="Top lid of Monitor Monitor with the recessed LED opening and sound holes" loading="lazy">
+        <img src="assets/images/final/final-top.jpg" alt="Top lid of Monitor Monitor with the recessed LED opening and sound holes">
         <figcaption>The LED opening and sound holes on the lid.</figcaption>
       </figure>
       <figure class="media ratio-4x3" data-slot="Final product photo: side / USB">
-        <img src="assets/images/final/final-side.jpg" alt="Left side of Monitor Monitor with the USB cable opening" loading="lazy">
+        <img src="assets/images/final/final-side.jpg" alt="Left side of Monitor Monitor with the USB cable opening">
         <figcaption>The USB cable plugs in on the left side.</figcaption>
       </figure>
     </div>
 
-    <h3 class="subhead">How it works</h3>
     <ol class="stages" aria-label="Warning stages">
       <li class="stage green">
         <span class="dot" aria-hidden="true"></span>
@@ -185,16 +161,11 @@
       </li>
     </ol>
     <p class="stage-reset">If I move back past 43 cm, it goes back to green on its own. There is no button.</p>
-
-    <div class="prose">
-      <p class="pending">Pending: a short reflection on the finished, assembled device goes here once final assembly and function are confirmed.</p>
-    </div>
   </section>
 
   <!-- 5. Demonstration video -->
   <section id="video" class="section wrap" aria-labelledby="video-h">
     <div class="section-head">
-      <span class="num">04</span>
       <h2 id="video-h">Demonstration</h2>
     </div>
     <figure class="media video" data-slot="Demonstration video: monitor-monitor-demo.mp4">
@@ -209,7 +180,6 @@
   <!-- 6. Technical files -->
   <section id="files" class="section wrap" aria-labelledby="files-h">
     <div class="section-head">
-      <span class="num">05</span>
       <h2 id="files-h">Files</h2>
     </div>
 
@@ -234,7 +204,6 @@
           <li><a href="files/models/monitor_monitor_v2.scad" download>monitor_monitor_v2.scad</a><span>OpenSCAD</span></li>
         </ul>
         -->
-        <p class="pending">Pending: OpenSCAD source files.</p>
       </div>
       <div>
         <h3 class="label">Hardware</h3>

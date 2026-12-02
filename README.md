@@ -22,7 +22,7 @@ files/models/             V2 enclosure STLs (and v1/ for the first version)
 
 ## Adding photos and video
 
-Every image slot already points to a file name. Save the photo with that exact name and it appears on the page. Until then, the slot shows a labeled gray box.
+Every image slot already points to a file name. Save the photo with that exact name and it appears on the page. Slots with no file yet are hidden, and the video section stays hidden until the video file exists. To see the empty slots as labeled gray boxes while checking, change `data-placeholders="hide"` to `"show"` on the `<html>` tag.
 
 | Slot | File |
 |---|---|
@@ -41,12 +41,6 @@ Every image slot already points to a file name. Save the photo with that exact n
 | Video poster (optional) | `assets/video/demo-poster.jpg` |
 
 Keep photos around 2000 px on the long side and under 1 MB each. GitHub rejects files over 100 MB, so compress the video (H.264 MP4, 1080p). If it is still too large, upload it to YouTube or Vimeo as unlisted and replace the `<video>` element in `index.html` with the embed code.
-
-## Before submitting
-
-1. Replace or delete each yellow "Pending" note in `index.html`.
-2. Change `data-placeholders="show"` to `data-placeholders="hide"` on the `<html>` tag. This hides any slot whose file is still missing.
-3. Open the published page and check every section.
 
 ## Previewing locally
 
