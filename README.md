@@ -33,10 +33,10 @@ Every image slot already points to a file name. Save the photo with that exact n
 | Progress 2 | `assets/images/process/integrated-prototype.jpg` |
 | Progress 3 | `assets/images/process/component-layout.jpg` |
 | Progress 4 | `assets/images/process/enclosure-printing.jpg` |
+| Inside of base | `assets/images/process/enclosure-inside.jpg` |
 | Soldered circuit | `assets/images/process/soldered-circuit.jpg` |
 | Final, front | `assets/images/final/final-front.jpg` |
 | Final, top | `assets/images/final/final-top.jpg` |
-| Final, side | `assets/images/final/final-side.jpg` |
 | Video | `assets/video/monitor-monitor-demo.mp4` |
 | Video poster (optional) | `assets/video/demo-poster.jpg` |
 
